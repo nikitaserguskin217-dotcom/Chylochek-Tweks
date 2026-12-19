@@ -1,5 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
+<PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
@@ -8,5 +7,6 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>Chylochek-Tweaks</AssemblyName>
     <RootNamespace>ChylochekTweaks</RootNamespace>
-  </PropertyGroup>
-</Project>
+
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+</PropertyGroup>
