@@ -35,116 +35,169 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+
             <DockPanel Grid.Row="0" Margin="0,0,0,24">
                 <StackPanel>
                     <TextBlock x:Name="PageTitle" Text="Overview" FontSize="28" FontWeight="Bold"/>
                     <TextBlock x:Name="PageSubtitle" Text="Performance tools and configuration management" Foreground="{StaticResource Muted}" Margin="0,5,0,0"/>
                 </StackPanel>
-                <Border DockPanel.Dock="Right" Background="#17243A" CornerRadius="20" Padding="13,8" VerticalAlignment="Center">
-                    <TextBlock Text="●  LOCAL MODE" Foreground="#7FE0B0" FontSize="11" FontWeight="Bold"/>
-                </Border>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox x:Name="LanguageCombo"
+                              Width="125"
+                              Height="34"
+                              VerticalContentAlignment="Center"
+                              SelectionChanged="LanguageCombo_SelectionChanged"
+                              SelectedIndex="1"
+                              Margin="0,0,10,0">
+                        <ComboBoxItem Content="English" Tag="en"/>
+                        <ComboBoxItem Content="Русский" Tag="ru"/>
+                    </ComboBox>
+
+                    <Border Background="#17243A" CornerRadius="20" Padding="13,8" VerticalAlignment="Center">
+                        <TextBlock Text="●  LOCAL MODE" Foreground="#7FE0B0" FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
             </DockPanel>
 
             <Grid Grid.Row="1">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-    <StackPanel>
-        <StackPanel x:Name="HomePage" Visibility="Visible"> 
-                        <Border Background="{StaticResource Panel}" CornerRadius="16" Padding="24" Margin="0,0,0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <StackPanel x:Name="HomePage" Visibility="Visible">
+                            <Border Background="{StaticResource Panel}" CornerRadius="16" Padding="24" Margin="0,0,0,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Ready to optimize?" FontSize="23" FontWeight="Bold"/>
+                                        <TextBlock Text="Manage Fortnite configuration safely. The app creates a backup before writing changes." Foreground="{StaticResource Muted}" TextWrapping="Wrap" MaxWidth="580" Margin="0,8,0,0"/>
+                                        <Button Content="Open Game Config" Click="OpenConfig_Click" HorizontalAlignment="Left" Margin="0,18,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="⚡" FontSize="54" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="24,0,10,0"/>
+                                </Grid>
+                            </Border>
+
+                            <UniformGrid Columns="2" Rows="2">
+                                <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,10,10">
+                                    <StackPanel>
+                                        <TextBlock Text="FORTNITE CONFIG" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                        <TextBlock x:Name="ConfigStatus" Text="Not checked" FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                        <TextBlock Text="GameUserSettings.ini" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="OPERATING SYSTEM" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                        <TextBlock x:Name="OsInfo" Text="Detecting..." FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                        <TextBlock x:Name="CpuInfo" Text="" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="BACKUPS" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                        <TextBlock x:Name="BackupCount" Text="0" FontSize="24" FontWeight="Bold" Margin="0,8,0,0"/>
+                                        <TextBlock Text="Saved config snapshots" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18">
+                                    <StackPanel>
+                                        <TextBlock Text="GAME PROCESS" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                        <TextBlock x:Name="GameProcess" Text="Not running" FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                        <TextBlock Text="Detection only; no process injection" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Border Background="#18243A" CornerRadius="12" Padding="16" Margin="0,16,0,0">
+                                <TextBlock Text="Note: no registry cleaners, timer-resolution tricks, service disabling, or anti-cheat interaction. Windows actions here open native settings pages; they do not silently modify system policy." Foreground="#B8C7DE" TextWrapping="Wrap"/>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel x:Name="ConfigPage" Visibility="Collapsed">
+                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
                                 <StackPanel>
-                                    <TextBlock Text="Ready to optimize?" FontSize="23" FontWeight="Bold"/>
-                                    <TextBlock Text="Manage Fortnite configuration safely. The app creates a backup before writing changes." Foreground="{StaticResource Muted}" TextWrapping="Wrap" MaxWidth="580" Margin="0,8,0,0"/>
-                                    <Button Content="Open Game Config" Click="OpenConfig_Click" HorizontalAlignment="Left" Margin="0,18,0,0"/>
+                                    <TextBlock Text="GameUserSettings.ini" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock x:Name="ConfigPathText" Text="Config path will be detected automatically." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,16"/>
+
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <Button Content="Detect config" Click="DetectConfig_Click" Margin="0,0,10,0"/>
+                                        <Button Content="Open config folder" Click="OpenConfigFolder_Click" Background="#2A3A55"/>
+                                    </WrapPanel>
+
+                                    <TextBlock Text="Frame rate limit (FPS)" Foreground="{StaticResource Muted}" Margin="0,8,0,6"/>
+                                    <ComboBox x:Name="FpsCombo" Width="220" HorizontalAlignment="Left" SelectedIndex="3">
+                                        <ComboBoxItem Content="60"/>
+                                        <ComboBoxItem Content="120"/>
+                                        <ComboBoxItem Content="144"/>
+                                        <ComboBoxItem Content="165"/>
+                                        <ComboBoxItem Content="180"/>
+                                        <ComboBoxItem Content="240"/>
+                                        <ComboBoxItem Content="360"/>
+                                        <ComboBoxItem Content="Unlimited (0)"/>
+                                    </ComboBox>
+
+                                    <TextBlock Text="Resolution" Foreground="{StaticResource Muted}" Margin="0,16,0,6"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox x:Name="WidthBox" Text="1920" Width="110"/>
+                                        <TextBlock Text=" × " VerticalAlignment="Center" Margin="8,0"/>
+                                        <TextBox x:Name="HeightBox" Text="1080" Width="110"/>
+                                    </StackPanel>
+
+                                    <CheckBox x:Name="VsyncCheck" Content="Disable VSync in config" IsChecked="True" Foreground="{StaticResource TextMain}" Margin="0,18,0,0"/>
+                                    <TextBlock Text="Only the listed keys are changed. Other INI lines are preserved. Fortnite may rewrite settings when it exits." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,16,0,16"/>
+                                    <Button Content="Back up and apply" Click="ApplyConfig_Click" HorizontalAlignment="Left"/>
                                 </StackPanel>
-                                <TextBlock Grid.Column="1" Text="⚡" FontSize="54" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Margin="24,0,10,0"/>
-                            </Grid>
-                        </Border>
-                        <UniformGrid Columns="2" Rows="2">
-                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,10,10">
-                                <StackPanel><TextBlock Text="FORTNITE CONFIG" Foreground="{StaticResource Muted}" FontSize="11"/><TextBlock x:Name="ConfigStatus" Text="Not checked" FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/><TextBlock Text="GameUserSettings.ini" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
                             </Border>
-                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,0,10">
-                                <StackPanel><TextBlock Text="OPERATING SYSTEM" Foreground="{StaticResource Muted}" FontSize="11"/><TextBlock x:Name="OsInfo" Text="Detecting..." FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/><TextBlock x:Name="CpuInfo" Text="" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
-                            </Border>
-                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18" Margin="0,0,10,0">
-                                <StackPanel><TextBlock Text="BACKUPS" Foreground="{StaticResource Muted}" FontSize="11"/><TextBlock x:Name="BackupCount" Text="0" FontSize="24" FontWeight="Bold" Margin="0,8,0,0"/><TextBlock Text="Saved config snapshots" Foreground="{StaticResource Muted}" FontSize="11"/></StackPanel>
-                            </Border>
-                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="18">
-                                <StackPanel><TextBlock Text="GAME PROCESS" Foreground="{StaticResource Muted}" FontSize="11"/><TextBlock x:Name="GameProcess" Text="Not running" FontSize="19" FontWeight="SemiBold" Margin="0,8,0,0"/><TextBlock Text="Detection only; no process injection" Foreground="{StaticResource Muted}" FontSize="11"/></StackPanel>
-                            </Border>
-                        </UniformGrid>
-                        <Border Background="#18243A" CornerRadius="12" Padding="16" Margin="0,16,0,0">
-                            <TextBlock Text="Note: no registry cleaners, timer-resolution tricks, service disabling, or anti-cheat interaction. Windows actions here open native settings pages; they do not silently modify system policy." Foreground="#B8C7DE" TextWrapping="Wrap"/>
-                        </Border>
-                    </StackPanel>
+                        </StackPanel>
 
-                    <StackPanel x:Name="ConfigPage" Visibility="Collapsed">
-                        <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
-                            <StackPanel>
-                                <TextBlock Text="GameUserSettings.ini" FontSize="20" FontWeight="Bold"/>
-                                <TextBlock x:Name="ConfigPathText" Text="Config path will be detected automatically." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,16"/>
-                                <WrapPanel Margin="0,0,0,12">
-                                    <Button Content="Detect config" Click="DetectConfig_Click" Margin="0,0,10,0"/>
-                                    <Button Content="Open config folder" Click="OpenConfigFolder_Click" Background="#2A3A55"/>
-                                </WrapPanel>
-                                <TextBlock Text="Frame rate limit (FPS)" Foreground="{StaticResource Muted}" Margin="0,8,0,6"/>
-                                <ComboBox x:Name="FpsCombo" Width="220" HorizontalAlignment="Left" SelectedIndex="3">
-                                    <ComboBoxItem Content="60"/><ComboBoxItem Content="120"/><ComboBoxItem Content="144"/><ComboBoxItem Content="165"/><ComboBoxItem Content="180"/><ComboBoxItem Content="240"/><ComboBoxItem Content="360"/><ComboBoxItem Content="Unlimited (0)"/>
-                                </ComboBox>
-                                <TextBlock Text="Resolution" Foreground="{StaticResource Muted}" Margin="0,16,0,6"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBox x:Name="WidthBox" Text="1920" Width="110"/>
-                                    <TextBlock Text=" × " VerticalAlignment="Center" Margin="8,0"/>
-                                    <TextBox x:Name="HeightBox" Text="1080" Width="110"/>
+                        <StackPanel x:Name="WindowsPage" Visibility="Collapsed">
+                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
+                                <StackPanel>
+                                    <TextBlock Text="Windows gaming settings" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="These buttons open Windows' own settings. Review and change them manually; this app does not force system-wide changes." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,18"/>
+                                    <Button Content="Open Game Mode settings" Click="GameMode_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+                                    <Button Content="Open Graphics settings" Click="Graphics_Click" HorizontalAlignment="Left" Background="#2A3A55" Margin="0,0,0,12"/>
+                                    <Button Content="Open Power settings" Click="Power_Click" HorizontalAlignment="Left" Background="#2A3A55"/>
                                 </StackPanel>
-                                <CheckBox x:Name="VsyncCheck" Content="Disable VSync in config" IsChecked="True" Foreground="{StaticResource TextMain}" Margin="0,18,0,0"/>
-                                <TextBlock Text="Only the listed keys are changed. Other INI lines are preserved. Fortnite may rewrite settings when it exits." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,16,0,16"/>
-                                <Button Content="Back up and apply" Click="ApplyConfig_Click" HorizontalAlignment="Left"/>
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                            </Border>
+                        </StackPanel>
 
-                    <StackPanel x:Name="WindowsPage" Visibility="Collapsed">
-                        <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
-                            <StackPanel>
-                                <TextBlock Text="Windows gaming settings" FontSize="20" FontWeight="Bold"/>
-                                <TextBlock Text="These buttons open Windows' own settings. Review and change them manually; this app does not force system-wide changes." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,18"/>
-                                <Button Content="Open Game Mode settings" Click="GameMode_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
-                                <Button Content="Open Graphics settings" Click="Graphics_Click" HorizontalAlignment="Left" Background="#2A3A55" Margin="0,0,0,12"/>
-                                <Button Content="Open Power settings" Click="Power_Click" HorizontalAlignment="Left" Background="#2A3A55"/>
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                        <StackPanel x:Name="NetworkPage" Visibility="Collapsed">
+                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
+                                <StackPanel>
+                                    <TextBlock Text="Network diagnostics" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="ICMP ping measures reachability and round-trip time to the host you enter. It is not a measurement of Fortnite server latency." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,16"/>
+                                    <TextBlock Text="Host name or IP" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="HostBox" Text="1.1.1.1" Width="260" HorizontalAlignment="Left"/>
+                                    <Button x:Name="PingButton" Content="Run 4 pings" Click="Ping_Click" HorizontalAlignment="Left" Margin="0,12,0,16"/>
+                                    <TextBox x:Name="PingOutput" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="210"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
 
-                    <StackPanel x:Name="NetworkPage" Visibility="Collapsed">
-                        <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
-                            <StackPanel>
-                                <TextBlock Text="Network diagnostics" FontSize="20" FontWeight="Bold"/>
-                                <TextBlock Text="ICMP ping measures reachability and round-trip time to the host you enter. It is not a measurement of Fortnite server latency." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,16"/>
-                                <TextBlock Text="Host name or IP" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
-                                <TextBox x:Name="HostBox" Text="1.1.1.1" Width="260" HorizontalAlignment="Left"/>
-                                <Button x:Name="PingButton" Content="Run 4 pings" Click="Ping_Click" HorizontalAlignment="Left" Margin="0,12,0,16"/>
-                                <TextBox x:Name="PingOutput" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="210"/>
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                        <StackPanel x:Name="BackupPage" Visibility="Collapsed">
+                            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
+                                <StackPanel>
+                                    <TextBlock Text="Backup and restore" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="Backups are stored under Documents\Chylochek-Tweaks\Backups. Restore replaces the current Fortnite config after creating a safety copy." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,16"/>
+                                    <Button Content="Create backup now" Click="BackupNow_Click" HorizontalAlignment="Left" Margin="0,0,0,14"/>
+                                    <TextBlock Text="Available backups" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
+                                    <ListBox x:Name="BackupList" Height="250" Background="#0D1424" Foreground="{StaticResource TextMain}" BorderBrush="#2B3852"/>
+                                    <Button Content="Restore selected backup" Click="RestoreBackup_Click" HorizontalAlignment="Left" Margin="0,14,0,0" Background="#B87935"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
 
-                    <StackPanel x:Name="BackupPage" Visibility="Collapsed">
-                        <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="22">
-                            <StackPanel>
-                                <TextBlock Text="Backup and restore" FontSize="20" FontWeight="Bold"/>
-                                <TextBlock Text="Backups are stored under Documents\Chylochek-Tweaks\Backups. Restore replaces the current Fortnite config after creating a safety copy." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,16"/>
-                                <Button Content="Create backup now" Click="BackupNow_Click" HorizontalAlignment="Left" Margin="0,0,0,14"/>
-                                <TextBlock Text="Available backups" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
-                                <ListBox x:Name="BackupList" Height="250" Background="#0D1424" Foreground="{StaticResource TextMain}" BorderBrush="#2B3852"/>
-                                <Button Content="Restore selected backup" Click="RestoreBackup_Click" HorizontalAlignment="Left" Margin="0,14,0,0" Background="#B87935"/>
-                            </StackPanel>
-                        </Border>
-                </StackPanel>
-        </StackPanel>
-           </ScrollViewer>
+                    </StackPanel>
+                </ScrollViewer>
             </Grid>
+
             <TextBlock x:Name="StatusText" Grid.Row="2" Text="Ready." Foreground="{StaticResource Muted}" Margin="0,18,0,0"/>
         </Grid>
     </Grid>
