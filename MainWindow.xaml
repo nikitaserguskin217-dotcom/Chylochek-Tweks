@@ -46,8 +46,9 @@
             </DockPanel>
 
             <Grid Grid.Row="1">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel x:Name="HomePage" Visibility="Visible">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+        <StackPanel x:Name="HomePage" Visibility="Visible"> 
                         <Border Background="{StaticResource Panel}" CornerRadius="16" Padding="24" Margin="0,0,0,16">
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -140,8 +141,9 @@
                                 <Button Content="Restore selected backup" Click="RestoreBackup_Click" HorizontalAlignment="Left" Margin="0,14,0,0" Background="#B87935"/>
                             </StackPanel>
                         </Border>
-                    </StackPanel>
-                </ScrollViewer>
+                </StackPanel>
+        </StackPanel>
+           </ScrollViewer>
             </Grid>
             <TextBlock x:Name="StatusText" Grid.Row="2" Text="Ready." Foreground="{StaticResource Muted}" Margin="0,18,0,0"/>
         </Grid>
